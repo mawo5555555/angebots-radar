@@ -1,5 +1,5 @@
 // Angebots-Radar · App
-const VERSION = 'v1.1.0';
+const VERSION = 'v1.1.1';
 const $ = s => document.querySelector(s);
 const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('radar.' + k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem('radar.' + k, JSON.stringify(v)) } catch { } } };
 const wenigBewegung = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
