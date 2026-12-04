@@ -23,3 +23,7 @@ Ziel: Auf einen Blick sehen, wo in Gransee und Umgebung Frosta (erweiterbar: wei
 - Täglicher Abruf automatisch (launchd auf Mac oder GitHub Action)
 - Veröffentlichung auf GitHub Pages
 - Weitere Marken/Produkte eintragen; Nahkauf aus Region genommen (keine Filiale in der Nähe gefunden)
+
+## Live seit 04.12.2026 (v1.1.0)
+- https://mawo5555555.github.io/angebots-radar/ · Repo mawo5555555/angebots-radar
+- GitHub Action ruft täglich ~5 Uhr + Do 16 Uhr ab und veröffentlicht neu.
