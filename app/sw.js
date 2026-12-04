@@ -1,0 +1,8 @@
+// Angebots-Radar Service-Worker v1.1.0: App-Dateien offline, daten.json immer frisch (Netz zuerst)
+const C='radar-1.1.0';const F=['./','index.html','app.css?v=1.1.0','app.js?v=1.1.0','icon.svg','manifest.json'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+ if(u.pathname.endsWith('daten.json')){const k=new Request(u.origin+u.pathname);
+  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(k,c))}return r}).catch(()=>caches.match(k)));return}
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok&&e.request.mode==='navigate'){const c=n.clone();caches.open(C).then(x=>x.put(e.request,c))}return n})))});

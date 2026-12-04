@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090c"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<title>Angebots-Radar</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="app.css?v=1.1.0">
+</head><body><div id="app">
+<header id="kopf">
+  <div class="marke-links"><b>RADAR</b><span class="version" id="ver"></span></div>
+  <div id="titel">Diese &amp; kommende Woche</div>
+  <div class="marke-rechts"><span class="status warte" id="status"><i></i><span>lädt</span></span></div>
+</header>
+<div class="filter" id="filter"></div>
+<main id="seiten">
+  <section class="seite an" data-s="woche"><div class="innen" id="s-woche"></div></section>
+  <section class="seite" data-s="angebote"><div class="innen" id="s-angebote"></div></section>
+  <section class="seite" data-s="laeden"><div class="innen" id="s-laeden"></div></section>
+  <section class="seite" data-s="rhythmus"><div class="innen" id="s-rhythmus"></div></section>
+  <section class="seite" data-s="mehr"><div class="innen" id="s-mehr"></div></section>
+</main>
+<nav id="leiste" aria-label="Bereiche"><span class="zeiger"></span>
+  <button data-s="woche" class="an" aria-label="Woche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m8.5 15 2.2 2.2L15.5 13"/></svg>Woche</button>
+  <button data-s="angebote" aria-label="Angebote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Angebote</button>
+  <button data-s="laeden" aria-label="Läden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Läden</button>
+  <button data-s="rhythmus" aria-label="Rhythmus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Rhythmus</button>
+  <button data-s="mehr" aria-label="Mehr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
+</nav>
+</div>
+<div id="blatt-hg" hidden></div>
+<section id="blatt" role="dialog" aria-modal="true" aria-labelledby="blatt-titel" hidden>
+  <div class="griff"></div>
+  <div class="blatt-kopf"><h3 id="blatt-titel"></h3><button id="blatt-zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="blatt-inhalt"></div>
+</section>
+<script src="app.js?v=1.1.0"></script>
+</body></html>

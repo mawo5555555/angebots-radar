@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Weitere Marken einfach ergänzen. 'tag' = Name wie auf discounto.de/Aktuelle-Angebote/<tag>/. 'filter' = zusätzliche discounto-Datumsfilter (Unterseiten), damit kommende Angebote vollständig sind.",
+  "region": "Gransee und Umgebung (16775)",
+  "haendler_region": [
+    "EDEKA",
+    "ALDI Nord",
+    "REWE",
+    "Penny",
+    "Netto Marken-Discount",
+    "Netto (Dansk)",
+    "Lidl",
+    "Kaufland",
+    "Norma"
+  ],
+  "marken": [
+    {
+      "tag": "Frosta",
+      "name": "Frosta"
+    }
+  ],
+  "filter": [
+    "Angebot-Datum:naechste-woche"
+  ]
+}
