@@ -313,5 +313,23 @@
   "bis": "2026-10-10",
   "preis": 2.59,
   "gesehen": "2026-12-04"
+ },
+ "Frosta|Kaufland|FROSTA Kräuter, 70 - 120-g-Packg.|2026-12-07": {
+  "marke": "Frosta",
+  "haendler": "Kaufland",
+  "titel": "FROSTA Kräuter, 70 - 120-g-Packg.",
+  "von": "2026-12-07",
+  "bis": "2026-12-12",
+  "preis": 0.79,
+  "gesehen": "2026-12-07"
+ },
+ "Frosta|EDEKA|Pfannengericht|2026-12-07": {
+  "marke": "Frosta",
+  "haendler": "EDEKA",
+  "titel": "Pfannengericht",
+  "von": "2026-12-07",
+  "bis": "2026-12-12",
+  "preis": 2.49,
+  "gesehen": "2026-12-07"
  }
 }
