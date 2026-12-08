@@ -331,5 +331,23 @@
   "bis": "2026-12-12",
   "preis": 2.49,
   "gesehen": "2026-12-07"
+ },
+ "Frosta|REWE|Frosta Bratkartoffel-Hähnchenpfanne 500g|2024-07-16": {
+  "marke": "Frosta",
+  "haendler": "REWE",
+  "titel": "Frosta Bratkartoffel-Hähnchenpfanne 500g",
+  "von": "2024-07-16",
+  "bis": "2024-07-16",
+  "preis": 4.69,
+  "gesehen": "2026-12-08"
+ },
+ "Frosta|Norma|Frosta Pfannengericht XXL|2026-12-18": {
+  "marke": "Frosta",
+  "haendler": "Norma",
+  "titel": "Frosta Pfannengericht XXL",
+  "von": "2026-12-18",
+  "bis": "2026-12-19",
+  "preis": 3.99,
+  "gesehen": "2026-12-08"
  }
 }
