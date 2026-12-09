@@ -136,3 +136,6 @@ html[data-richtung=zurueck]::view-transition-new(seite){animation-name:rein-link
 @media (max-width:560px){#kopf{flex-wrap:wrap;row-gap:4px}#titel{position:static;transform:none;order:3;width:100%;font-size:20px;font-weight:700;letter-spacing:-.01em;padding:2px 2px 0}}
 @media (max-width:420px){#leiste button{min-width:56px;padding:7px 4px 6px}.wgitter{grid-template-columns:1fr}.held .antwort{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.karte,.rh,.hd,.zl,.laden,.zl.schaetz{opacity:1}.zeitstrahl .p{transform:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* v1.1.2: Tippflächen >= 44 px */
+.chip{min-height:44px}#blatt-zu{width:44px;height:44px}
