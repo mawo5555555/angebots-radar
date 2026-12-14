@@ -358,5 +358,23 @@
   "bis": "2026-12-19",
   "preis": 2.29,
   "gesehen": "2026-12-12"
+ },
+ "Frosta|ALDI Nord|FROSTA Fertiggericht XXL|2026-12-21": {
+  "marke": "Frosta",
+  "haendler": "ALDI Nord",
+  "titel": "FROSTA Fertiggericht XXL",
+  "von": "2026-12-21",
+  "bis": "2026-12-26",
+  "preis": 3.99,
+  "gesehen": "2026-12-14"
+ },
+ "Frosta|Kaufland|FROSTA Gemüse-Pfanne, -Mix oder -Bowl|2026-12-17": {
+  "marke": "Frosta",
+  "haendler": "Kaufland",
+  "titel": "FROSTA Gemüse-Pfanne, -Mix oder -Bowl",
+  "von": "2026-12-17",
+  "bis": "2026-12-19",
+  "preis": 2.0,
+  "gesehen": "2026-12-14"
  }
 }
