@@ -139,3 +139,5 @@ html[data-richtung=zurueck]::view-transition-new(seite){animation-name:rein-link
 
 /* v1.1.2: Tippflächen >= 44 px */
 .chip{min-height:44px}#blatt-zu{width:44px;height:44px}
+/* v1.1.4 · iPad: Händlerkarten ohne gestreckte Leerflächen (Spaltenfluss statt Zeilenraster), mehr Platz über der schwebenden Leiste */
+@media (min-width:700px){.wgitter{display:block;column-width:320px;column-gap:12px}.wgitter .hd{break-inside:avoid;margin-bottom:12px}.seite{padding-bottom:calc(var(--leiste) + var(--unten) + 60px)}}
