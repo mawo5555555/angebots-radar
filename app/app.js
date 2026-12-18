@@ -1,5 +1,5 @@
 // Angebots-Radar · App
-const VERSION = 'v1.1.4';
+const VERSION = 'v1.1.5';
 const $ = s => document.querySelector(s);
 const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('radar.' + k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem('radar.' + k, JSON.stringify(v)) } catch { } } };
 const wenigBewegung = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +12,7 @@ function log(txt, art = 'info') {
 }
 window.addEventListener('error', e => log(e.message + ' @' + (e.lineno || '?'), 'fehler'));
 window.addEventListener('unhandledrejection', e => log(String(e.reason), 'fehler'));
-if (LS.get('ver') !== VERSION) { log('Update auf ' + VERSION + ': iPad-Layout – Händlerkarten ohne Leerflächen, mehr Platz über der Leiste'); LS.set('ver', VERSION); }
+if (LS.get('ver') !== VERSION) { log('Update auf ' + VERSION + ': Sicherheit – Händlernamen werden nur noch als Text angezeigt'); LS.set('ver', VERSION); }
 
 // ---------- Zustand & Datum (lokale Zeit = Europe/Berlin auf dem Gerät) ----------
 let D = null, PROG = [], seite = 'woche';
@@ -118,7 +118,7 @@ function zeigeWoche() {
   const marke = opt.marke === 'alle' ? D.marken.join(' / ') : opt.marke;
   const alt = (Date.now() - new Date(D.stand)) / 864e5;
   const antwort = diese.length || naechste.length
-    ? `${marke} gibt es ${hatD.size ? `<em>jetzt bei ${[...hatD].join(', ')}</em>` : 'diese Woche nirgends in der Region'}${hatN.size ? ` und <em>kommende Woche bei ${[...hatN].join(', ')}</em>` : ''}.`
+    ? `${marke} gibt es ${hatD.size ? `<em>jetzt bei ${esc([...hatD].join(', '))}</em>` : 'diese Woche nirgends in der Region'}${hatN.size ? ` und <em>kommende Woche bei ${esc([...hatN].join(', '))}</em>` : ''}.`
     : `Gerade keine bekannte ${esc(marke)}-Aktion in der Region.`;
   $('#s-woche').innerHTML = `<div class="held glas"><div class="frage">Wo ist ${esc(marke)} im Angebot?</div>
       <div class="antwort">${antwort}</div>
