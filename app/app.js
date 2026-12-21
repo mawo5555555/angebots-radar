@@ -1,5 +1,5 @@
 // Angebots-Radar · App
-const VERSION = 'v1.1.5';
+const VERSION = 'v1.1.6';
 const $ = s => document.querySelector(s);
 const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('radar.' + k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem('radar.' + k, JSON.stringify(v)) } catch { } } };
 const wenigBewegung = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,7 +12,7 @@ function log(txt, art = 'info') {
 }
 window.addEventListener('error', e => log(e.message + ' @' + (e.lineno || '?'), 'fehler'));
 window.addEventListener('unhandledrejection', e => log(String(e.reason), 'fehler'));
-if (LS.get('ver') !== VERSION) { log('Update auf ' + VERSION + ': Sicherheit – Händlernamen werden nur noch als Text angezeigt'); LS.set('ver', VERSION); }
+if (LS.get('ver') !== VERSION) { log('Update auf ' + VERSION + ': neu: Hinweis „Neue Version verfügbar – Neu laden“'); LS.set('ver', VERSION); }
 
 // ---------- Zustand & Datum (lokale Zeit = Europe/Berlin auf dem Gerät) ----------
 let D = null, PROG = [], seite = 'woche';

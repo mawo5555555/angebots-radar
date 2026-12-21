@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Radar">
 <title>Angebots-Radar</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="app.css?v=1.1.5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="app.css?v=1.1.6">
 </head><body><div id="app">
 <header id="kopf">
   <div class="marke-links"><b>RADAR</b><span class="version" id="ver"></span></div>
@@ -34,5 +34,89 @@
   <div class="blatt-kopf"><h3 id="blatt-titel"></h3><button id="blatt-zu" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div id="blatt-inhalt"></div>
 </section>
-<script src="app.js?v=1.1.5"></script>
+<script src="app.js?v=1.1.6"></script>
+<!--upd-start--><script>/* update-hinweis v2 – gemeinsamer Baustein: "Neue Version verfügbar – Neu laden".
+   Quelle: ~/Downloads/claude/vorlagen/update-hinweis.js. In jede Web-App inline einbauen (kurz vor </body>), nicht ändern.
+   Mit Service Worker: erkennt neuen Worker (updatefound / waiting / controllerchange), prüft beim Start, beim Zurückkehren
+   in die App und alle 20 min aktiv auf Updates. Ohne eigenen Service Worker oder hinter dem Passwort-Gate: window.UPD_URL = 'index.html'
+   (vorher setzen; bei Gate zusätzlich window.UPD_SOFT = 1) → Seite wird mit no-store abgeglichen. Knopf "Neu laden" aktiviert den neuen Worker und lädt neu; fremde Apps derselben Adresse bleiben unberührt. Spielstände (localStorage/IndexedDB) bleiben unberührt. */
+(function () {
+  if (window.__updHinweis || !/^https?:/.test(location.protocol)) return;
+  window.__updHinweis = 1;
+  var sw = navigator.serviceWorker, hadCtrl = !!(sw && sw.controller), reg = null, shown = false, reloading = false, last = 0;
+
+  /* Nur die eigene App anfassen: unter einer Adresse (github.io, Home Assistant) liegen mehrere Apps –
+     deren Service Worker und Offline-Speicher bleiben unberührt. */
+  function neuLaden() {
+    if (reloading) return; reloading = true;
+    var fertig = false, los = function () { if (!fertig) { fertig = true; location.reload(); } };
+    var frisch = function () { /* Seite am Browser-Speicher vorbei holen (Home Assistant cacht 31 Tage) */
+      setTimeout(los, 4000);
+      fetch(location.href, { cache: 'reload' }).then(los, los);
+    };
+    if (window.UPD_SOFT || !(reg && reg.waiting)) { frisch(); return; }
+    sw.addEventListener('controllerchange', los);
+    try { reg.waiting.postMessage({ type: 'SKIP_WAITING' }); reg.waiting.postMessage('skipWaiting'); } catch (e) {}
+    setTimeout(function () {
+      if (fertig) return;
+      var eigen = new URL(reg.scope).pathname !== '/' || location.pathname.split('/').length === 2;
+      if (eigen) reg.unregister().then(frisch, frisch); else frisch();
+    }, 2500);
+  }
+
+  function banner() {
+    if (shown || document.getElementById('upd-hinweis')) return;
+    shown = true;
+    var d = document.createElement('div');
+    d.id = 'upd-hinweis'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2147483647;max-width:94vw;white-space:nowrap;box-sizing:border-box;display:flex;gap:10px;align-items:center;padding:11px 12px 11px 16px;border-radius:14px;background:#14202b;color:#fff;font:600 15px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.25)';
+    var t = document.createElement('span'); t.textContent = 'Neue Version verfügbar';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Neu laden';
+    b.style.cssText = 'font:inherit;padding:8px 14px;border-radius:10px;border:0;background:#2e9bff;color:#fff;cursor:pointer;min-height:36px';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Später');
+    x.style.cssText = 'font:inherit;padding:6px 8px;border:0;background:transparent;color:#cbd5e1;cursor:pointer';
+    b.addEventListener('click', neuLaden);
+    x.addEventListener('click', function () { d.parentNode && d.parentNode.removeChild(d); setTimeout(function () { shown = false; }, 600000); });
+    d.appendChild(t); d.appendChild(b); d.appendChild(x);
+    (document.body || document.documentElement).appendChild(d);
+  }
+
+  function pruefe() {
+    var n = Date.now(); if (n - last < 30000) return; last = n;
+    if (reg) { try { reg.update().catch(function () {}); } catch (e) {} }
+    if (window.UPD_URL) abgleich();
+  }
+
+  /* ohne Service Worker: Seite selbst vergleichen */
+  var basis = null;
+  function abgleich() {
+    fetch(window.UPD_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+      if (t === null) return;
+      var h = t.length + ':' + (function (s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return x; })(t);
+      if (basis === null) basis = h; else if (h !== basis) banner();
+    }).catch(function () {});
+  }
+
+  function ueberwache(r) {
+    reg = r;
+    if (r.waiting && sw.controller) banner();
+    r.addEventListener('updatefound', function () {
+      var w = r.installing; if (!w) return;
+      w.addEventListener('statechange', function () { if (w.state === 'installed' && sw.controller) banner(); });
+    });
+    setTimeout(pruefe, 3000);
+  }
+
+  if (sw) {
+    sw.addEventListener('controllerchange', function () { if (hadCtrl && !reloading) banner(); hadCtrl = true; });
+    sw.getRegistration().then(function (r) { if (r) { ueberwache(r); if (window.UPD_URL) abgleich(); } else { if (window.UPD_URL) abgleich(); sw.ready.then(ueberwache); } }, function () {});
+  } else if (window.UPD_URL) abgleich();
+
+  if (/[?&]updtest=1/.test(location.search)) setTimeout(banner, 800); /* Test: Adresse mit ?updtest=1 zeigt den Hinweis */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') pruefe(); });
+  window.addEventListener('focus', pruefe);
+  window.addEventListener('online', pruefe);
+  setInterval(function () { last = 0; pruefe(); }, 1200000);
+})();
+</script><!--upd-ende-->
 </body></html>
