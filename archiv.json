@@ -385,5 +385,50 @@
   "bis": "2024-04-22",
   "preis": 3.39,
   "gesehen": "2026-12-16"
+ },
+ "Frosta|Nahkauf|Frosta Kleine Mahlzeit|2026-12-21": {
+  "marke": "Frosta",
+  "haendler": "Nahkauf",
+  "titel": "Frosta Kleine Mahlzeit",
+  "von": "2026-12-21",
+  "bis": "2026-12-27",
+  "preis": 1.99,
+  "gesehen": "2026-12-21"
+ },
+ "Frosta|REWE|Frosta Rahm Geschnetzeltes|2026-12-21": {
+  "marke": "Frosta",
+  "haendler": "REWE",
+  "titel": "Frosta Rahm Geschnetzeltes",
+  "von": "2026-12-21",
+  "bis": "2026-12-27",
+  "preis": 1.99,
+  "gesehen": "2026-12-21"
+ },
+ "Frosta|REWE|Frosta Rahm Geschnetzeltes|2026-09-21": {
+  "marke": "Frosta",
+  "haendler": "REWE",
+  "titel": "Frosta Rahm Geschnetzeltes",
+  "von": "2026-09-21",
+  "bis": "2026-09-27",
+  "preis": 1.99,
+  "gesehen": "2026-12-21"
+ },
+ "Frosta|Kaufland|FROSTA Fischstäbchen, 10 - 15 St. = 300 - 450-g-Packg.|2026-12-21": {
+  "marke": "Frosta",
+  "haendler": "Kaufland",
+  "titel": "FROSTA Fischstäbchen, 10 - 15 St. = 300 - 450-g-Packg.",
+  "von": "2026-12-21",
+  "bis": "2026-12-24",
+  "preis": 2.99,
+  "gesehen": "2026-12-21"
+ },
+ "Frosta|Kaufland|FROSTA High Protein oder À la Carte, 450 - 500-g-Beutel|2026-12-21": {
+  "marke": "Frosta",
+  "haendler": "Kaufland",
+  "titel": "FROSTA High Protein oder À la Carte, 450 - 500-g-Beutel",
+  "von": "2026-12-21",
+  "bis": "2026-12-24",
+  "preis": 4.49,
+  "gesehen": "2026-12-21"
  }
 }
